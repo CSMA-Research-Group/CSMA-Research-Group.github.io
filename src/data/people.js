@@ -1,4 +1,6 @@
-// Public profile data. Use user-confirmed member names; preserve abbreviated legacy records.
+// Public profile data. Use verified names in Givenname Familyname order.
+// Keep each given name together; capitalize only the first letter of each name part.
+// Expand legacy initials only when the full name is supported by existing records.
 // Current members follow the order their confirmed profiles were added to the website.
 // Append new profiles before photo-pending records; keep user-supplied order within each batch.
 export const peopleSections = [
@@ -117,7 +119,7 @@ export const peopleSections = [
       },
       {
         "id": "zhiwen-zhen",
-        "name": "Zhiwen ZHEN",
+        "name": "Zhiwen Zhen",
         "role": "Student Researcher",
         "email": "5026825@qq.com",
         "interests": [
@@ -166,7 +168,7 @@ export const peopleSections = [
       },
       {
         "id": "junchen-lu",
-        "name": "Junchen LU",
+        "name": "Junchen Lu",
         "role": "Student Researcher",
         "email": "2833538818@qq.com",
         "interests": [
@@ -182,7 +184,7 @@ export const peopleSections = [
       },
       {
         "id": "juntong-ou",
-        "name": "Juntong OU",
+        "name": "Juntong Ou",
         "role": "Student Researcher",
         "email": "609254643@qq.com",
         "interests": [
@@ -216,7 +218,7 @@ export const peopleSections = [
       },
       {
         "id": "laixin-lu",
-        "name": "Laixin LU",
+        "name": "Laixin Lu",
         "role": "Student Researcher",
         "email": "1951653010@qq.com",
         "interests": [
@@ -267,7 +269,7 @@ export const peopleSections = [
       },
       {
         "id": "shunyan-wan",
-        "name": "Shunyan WAN",
+        "name": "Shunyan Wan",
         "role": "Student Researcher",
         "email": "2829095043@qq.com",
         "interests": [
@@ -295,7 +297,7 @@ export const peopleSections = [
     "people": [
       {
         "id": "collaborator-01",
-        "name": "Jin D. M.",
+        "name": "Dongmin Jin",
         "role": "Collaborator",
         "affiliation": "Key Lab of High Confidence Software Technology, Ministry of Education, Peking University",
         "email": "",
@@ -419,7 +421,7 @@ export const peopleSections = [
     "people": [
       {
         "id": "alumnus-2023-01",
-        "name": "Ye W. G.",
+        "name": "Wenguang Ye",
         "role": "Master’s alumnus",
         "enrollmentYear": 2023,
         "graduationYear": 2026,

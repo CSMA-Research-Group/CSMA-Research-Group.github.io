@@ -27,7 +27,7 @@
 - Projects 的 Current Directions / Current Research Direction 表示当前研究方向；仅替换对外文案中的 Ongoing，旧锚点 `ongoing-directions` 和内部筛选状态保持兼容。
 - News、People、Projects、Publications、Resources、About 页头去掉 From the Group、The Group、Ideas into Systems、Research Output、Explore and Reuse、重复 About 等装饰性标签，保留正式标题和简介。
 - About 介绍按完整内容宽度自然换行，不加硬换行；页头与其它内容页共用左边界；Address 仅显示 Chongqing, China；Research Interests 各研究方向使用首字母大写形式，保留 AI 缩写；Research Vision 与 Contact + Join Us 上下排列，正文两端对齐，四个研究方向用等宽标签分列。
-- People 使用统一的 Members 分组，不区分导师和学生，不显示人数；首页显示有照片成员的头像、姓名、Member 和一个主要研究方向。目前展示 Jiangping Huang、Hao Chen、Zhirui Huang、Yihang Wang、Jiateng Guo、Weidong Yuan、Zhiwen ZHEN、Changqing Wu；没有照片的成员暂时隐藏，原始资料保留。桌面网格随实际人数分配列宽，窄屏保留原有断点。
+- People 使用统一的 Members 分组，不区分导师和学生，不显示人数；首页显示有照片成员的头像、姓名、Member 和一个主要研究方向。首页、成员目录与个人页统一读取同一份当前成员列表；没有照片的成员暂时隐藏，原始资料保留。桌面网格随实际人数分配列宽，窄屏保留原有断点。
 - People 顶部与底部均有 Alumni 入口，进入 `/people/alumni`，只读取 `peopleSections` 中既有 alumni 记录；不把当前成员视为离组成员，不补造姓名、年份或去向。
 - 头像和姓名进入 `/people/:id` 独立介绍；本人提供的个人主页链接只在介绍页显示。
 - 个人页 Publications 在论文题名后显示 `publications.js` 中已有的 `status`，例如 SemFaith 的 Accepted；未填写状态时不添加标签，状态统一从论文记录读取。
@@ -63,7 +63,7 @@
 | 成立日期 | `src/data/visitorStats.js` | `2022-07-20`，仅日期。 |
 | 布局 | `src/content.css`、`src/proposal-layout.css` | 内容页、说明性小标题、归档入口、More 提示、About 与窄屏排版；`style.css` 中的基础配色、填充与形状保留。 |
 
-News Archive 按年份整理全部现有动态，不虚构更早新闻；People Alumni 沿用原始已保存记录，目前包括 Ye W. G.（2023–2026），未更改其既有姓名形式与去向。
+News Archive 按年份整理全部现有动态，不虚构更早新闻；People Alumni 沿用原始已保存记录，目前包括 Wenguang Ye（2023–2026）；姓名已按核实的全名规范展示，年份与去向沿用既有记录。
 
 KGMAF 的 Paper 指向 ASE DOI，GitHub 使用 ChatREQ 仓库，Project 进入 `/projects/chatreq`。SemFaith 的 GitHub 使用 `https://github.com/CSMA-Research-Group/SemFaith`；网页地址不带 clone 用的 `.git` 后缀。
 
@@ -83,13 +83,15 @@ SemFaith 作者已确认，依次为 Jiangping Huang、Weidong Yuan、Junchen Xi
 
 ## 人员资料与姓名
 
-仅展示用户确认且已提供照片的成员，姓名沿用用户确认的英文形式。早期八位成员记录如下，后续新增情况见下文：
+2026-10-29 姓名规范：已检查全部现有成员、校友、保留的合作研究者记录及论文作者。五位现有成员统一为 Zhiwen Zhen、Junchen Lu、Juntong Ou、Laixin Lu、Shunyan Wan；历史缩写 Jin D. M. 与 Ye W. G. 根据既有完整姓名资料分别规范为 Dongmin Jin 与 Wenguang Ye。当前成员完整姓名均采用名在前、姓在后的形式，双字名连写。中英文界面共用同一姓名字段，照片替代文本与邮箱无障碍标签同步更新。照片文件名、历史肖像生成提示词、成员 ID、页面路径、名单顺序及其他资料保留原值。
+
+仅展示用户确认且已提供照片的成员。姓名统一采用“名在前、姓在后”，名与姓分别仅首字母大写，双字名连写，例如 Jiangping Huang、Junchen Lu。早期八位成员记录如下，后续新增情况见下文：
 
 - Jiangping Huang：Artificial Intelligence、Intelligent Software Engineering、Embodied Intelligence；成员卡片的主要方向显示 Artificial Intelligence。
 - Hao Chen：Intelligent Software Engineering，个人页保留程序修复相关研究兴趣。
 - Zhirui Huang、Yihang Wang、Jiateng Guo：Intelligent Robotics、Embodied Intelligence；成员卡片的主要方向显示 Intelligent Robotics。
 - Weidong Yuan：Artificial Intelligence、Large Language Models、Semantic Faithfulness Evaluation、Classical-to-Modern Chinese Restatement；研究介绍依据已关联的 SemFaith 论文，成员卡片的主要方向显示 Artificial Intelligence。
-- Zhiwen ZHEN：Intelligent Software Engineering、LLM-Based Code Generation、Automated Program Repair、Software Testing、Feedback-Guided Model Selection；成员卡片的主要方向显示 Intelligent Software Engineering。
+- Zhiwen Zhen：Intelligent Software Engineering、LLM-Based Code Generation、Automated Program Repair、Software Testing、Feedback-Guided Model Selection；成员卡片的主要方向显示 Intelligent Software Engineering。
 - Changqing Wu：Intelligent Robotics、Vision-Language Models、Embodied Intelligence、Task Completion Verification；成员卡片的主要方向显示 Intelligent Robotics。
 
 2026-10-15：新增 Hao Chen（名 Hao、姓 Chen），使用用户提供照片的原样副本 `public/people/hao-chen.jpg`，个人介绍入口为 `/people/hao-chen`。简介介绍其正在研究的显式修复历史增量价值、历史内容的作用与适用条件，不提拟投稿期刊，不把先导材料写成已确立结论，也不将阅读过的论文列为个人成果。
@@ -102,21 +104,21 @@ SemFaith 作者已确认，依次为 Jiangping Huang、Weidong Yuan、Junchen Xi
 
 2026-10-17 补充：用户确认 Weidong Yuan 获得大学生科研训练计划项目，个人简介加入英文概括表述：He has also been awarded a project under the Undergraduate Research Training Program. 项目名称、年份、级别及承担角色尚未提供；该条信息不与 SemFaith 自动绑定为同一项目。
 
-2026-10-21：新增学生成员 Zhiwen ZHEN，姓名保留用户提供的大小写，使用 `Zhiwen_ZHEN.png` 的原样副本 `public/people/zhiwen-zhen.png`（1254 × 1254）和邮箱 `5026825@qq.com`，邮箱入口仅显示 Email，个人页为 `/people/zhiwen-zhen`。简介依据用户材料润色，介绍其代码生成、自动程序修复和软件测试方向，以及 FG-Router 中利用测试结果和错误信息指导后续修复模型选择的研究；保留实验基础设施、修复轨迹收集、有限计算预算和可复现评估的工作内容。FG-Router 按正在开展的研究表述，不新增未经确认的论文、发表状态、性能结果或项目链接；未提供的学位、入学年份、单位和个人主页不作推断。
+2026-10-21：新增学生成员 Zhiwen Zhen，姓名现按统一格式显示，使用 `Zhiwen_ZHEN.png` 的原样副本 `public/people/zhiwen-zhen.png`（1254 × 1254）和邮箱 `5026825@qq.com`，邮箱入口仅显示 Email，个人页为 `/people/zhiwen-zhen`。简介依据用户材料润色，介绍其代码生成、自动程序修复和软件测试方向，以及 FG-Router 中利用测试结果和错误信息指导后续修复模型选择的研究；保留实验基础设施、修复轨迹收集、有限计算预算和可复现评估的工作内容。FG-Router 按正在开展的研究表述，不新增未经确认的论文、发表状态、性能结果或项目链接；未提供的学位、入学年份、单位和个人主页不作推断。
 
 2026-10-23：新增学生成员 Changqing Wu。用户提供的姓名为 Changqing Wu，素材目录中唯一对应的 Wu 照片名为 `Changing_WU.jpg`；保留原文件名和原始内容，在网站内使用原样副本 `public/people/changqing-wu.jpg`（2543 × 3560）。邮箱为 `2024214663@stu.cqupt.edu.cn`，入口仅显示 Email，个人页为 `/people/changqing-wu`。简介根据用户材料润色，介绍其视觉语言模型、具身机器人任务完成验证，以及传统成功或失败信号与实际行动结果之间可能不一致的问题；准确性、一致性和可靠性均按研究关注点表述。未提供的论文、项目名、学位、入学年份、单位和个人主页不作推断，不根据邮箱中的数字补填身份信息。
 
-2026-10-29：补齐 Shiyu Zhou、Junchen LU、Juntong OU 的照片、已提供邮箱和中英文研究介绍，三人同步出现在首页、成员目录及各自的中英文个人页。研究方向分别为从代码恢复需求规格、低上下文开销的智能体代码修复与记忆、知识引导的多智能体协同需求规格生成。简介依据用户提供的材料润色，不增加未经确认的成果、论文或单位信息。Junchen LU 的姓名与照片文件名均已由用户确认，纠正此前隐藏占位记录的 `Juncheng Lu` 拼写，首次启用的个人页使用 `/people/junchen-lu`；其他两人的 ID 保持不变。
+2026-10-29：补齐 Shiyu Zhou、Junchen Lu、Juntong Ou 的照片、已提供邮箱和中英文研究介绍，三人同步出现在首页、成员目录及各自的中英文个人页。研究方向分别为从代码恢复需求规格、低上下文开销的智能体代码修复与记忆、知识引导的多智能体协同需求规格生成。简介依据用户提供的材料润色，不增加未经确认的成果、论文或单位信息。Junchen Lu 的姓名与照片文件名均已由用户确认，纠正此前隐藏占位记录的 `Juncheng Lu` 拼写，首次启用的个人页使用 `/people/junchen-lu`；其他两人的 ID 保持不变。
 
 按用户要求，三张新照片使用内置 imagegen 在原照基础上调整为更自然、亲和的肖像，保留个人辨识度，柔化表情与光线，改用简洁的开领衬衫。素材目录的原照保留不变；网站使用 `public/people/shiyu-zhou.png`、`junchen-lu.png`、`juntong-ou.png`。完整提示词、原照与成图校验信息见[三位成员肖像处理记录](member-portraits-20261029.md)。
 
 Yujie Jiang 此前因缺少照片而隐藏；本批资料补齐后已正式加入，按本次提供顺序展示。此前虚构人物及其生成头像继续留在网站外的历史归档中。
 
-2026-10-29 排序补充：当前成员按正式加入主页的先后顺序展示，同批按用户提供顺序排列。保留原有八位成员顺序，在 Changqing Wu 后依次加入 Shiyu Zhou、Junchen LU、Juntong OU；预告卡片继续位于末尾。排序由 `src/data/people.js` 的数组顺序统一控制，中英文首页、成员目录及方向筛选沿用同一顺序。新成员应追加在已展示成员之后；早期无照片占位记录的位置不代表正式加入主页的顺序，也不据此填写实际入组日期。
+2026-10-29 排序补充：当前成员按正式加入主页的先后顺序展示，同批按用户提供顺序排列。保留原有八位成员顺序，在 Changqing Wu 后依次加入 Shiyu Zhou、Junchen Lu、Juntong Ou；预告卡片继续位于末尾。排序由 `src/data/people.js` 的数组顺序统一控制，中英文首页、成员目录及方向筛选沿用同一顺序。新成员应追加在已展示成员之后；早期无照片占位记录的位置不代表正式加入主页的顺序，也不据此填写实际入组日期。
 
-2026-10-29：新增 Zhirui Deng，按加入主页的先后顺序排在 Juntong OU 之后。使用用户提供的 `Zhirui_DENG.png` 原样副本 `public/people/zhirui-deng.png`（725 × 1072），不修图、不更换背景，原照与网站副本 SHA-256 均为 `ecbadf14bdd51fb942ad2a7d77a4513425e1ad9c97a2d1eed8fbca5aec1502d7`。邮箱为 `1946372457@qq.com`，入口沿用邮箱图标；个人页为 `/people/zhirui-deng`，中文版为 `/zh/people/zhirui-deng`。中英文简介围绕具身智能、运动规划与自主决策、灵巧操作与控制、智能交互整理。未提供的学位、入学年份、单位、个人主页和成果不作推断。
+2026-10-29：新增 Zhirui Deng，按加入主页的先后顺序排在 Juntong Ou 之后。使用用户提供的 `Zhirui_DENG.png` 原样副本 `public/people/zhirui-deng.png`（725 × 1072），不修图、不更换背景，原照与网站副本 SHA-256 均为 `ecbadf14bdd51fb942ad2a7d77a4513425e1ad9c97a2d1eed8fbca5aec1502d7`。邮箱为 `1946372457@qq.com`，入口沿用邮箱图标；个人页为 `/people/zhirui-deng`，中文版为 `/zh/people/zhirui-deng`。中英文简介围绕具身智能、运动规划与自主决策、灵巧操作与控制、智能交互整理。未提供的学位、入学年份、单位、个人主页和成果不作推断。
 
-2026-10-29 本批补充：按用户提供顺序，在 Zhirui Deng 之后追加 Laixin LU、Yujie Jiang、Gan Xiao、Shunyan WAN。邮箱依次为 `1951653010@qq.com`、`3381589383@qq.com`、`480609673@qq.com`、`2829095043@qq.com`，沿用图标入口；中英文首页、成员目录和个人页同步更新。四人的研究介绍分别突出需求理解与代码／测试生成、代码生成与修复的上下文压缩、执行证据感知的修复上下文压缩，以及智能体记忆与跨任务经验复用；以用户最新提供的方向为准，均按研究兴趣和正在探索的问题表述，不新增未经确认的成果、单位或学位信息。Yujie Jiang 沿用已有 `yujie-jiang` 标识，但展示次序以本次正式补齐资料为准。 用户确认第四位为 Shunyan WAN，原照为 `Shunyan_WAN.jpg`，邮箱为 `2829095043@qq.com`；个人页为 `/people/shunyan-wan`，中文版为 `/zh/people/shunyan-wan`。其介绍围绕工作记忆、情景记忆与长期记忆的组织、检索、更新，以及经验证修复知识的跨任务复用整理。
+2026-10-29 本批补充：按用户提供顺序，在 Zhirui Deng 之后追加 Laixin Lu、Yujie Jiang、Gan Xiao、Shunyan Wan。邮箱依次为 `1951653010@qq.com`、`3381589383@qq.com`、`480609673@qq.com`、`2829095043@qq.com`，沿用图标入口；中英文首页、成员目录和个人页同步更新。四人的研究介绍分别突出需求理解与代码／测试生成、代码生成与修复的上下文压缩、执行证据感知的修复上下文压缩，以及智能体记忆与跨任务经验复用；以用户最新提供的方向为准，均按研究兴趣和正在探索的问题表述，不新增未经确认的成果、单位或学位信息。Yujie Jiang 沿用已有 `yujie-jiang` 标识，但展示次序以本次正式补齐资料为准。 用户确认第四位为 Shunyan Wan，原照为 `Shunyan_WAN.jpg`，邮箱为 `2829095043@qq.com`；个人页为 `/people/shunyan-wan`，中文版为 `/zh/people/shunyan-wan`。其介绍围绕工作记忆、情景记忆与长期记忆的组织、检索、更新，以及经验证修复知识的跨任务复用整理。
 
 本批照片使用内置 imagegen 在本人原照基础上改善神态、光线和着装，原照保留不变。网站成图、完整提示词及校验信息见[本批成员肖像处理记录](member-portraits-20261029-second-batch.md)。
 
