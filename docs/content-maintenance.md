@@ -18,7 +18,7 @@
 - 两处新图均启用轻量动效：中央水平光环每隔约 12–22 秒随机选择转速、方向与轻微倾角，平滑变速和换向，目标转速相当于每圈约 24–40 秒；较细的第二段光弧同步绕行，外侧光环约 42 秒一周，各区域插图内有 18 个小光点轻微明暗变化，窄屏减少光点。底图保持静止，保留热点提示与方向链接。新的动效组件为 `ResearchVisionMotion.vue`，水平光环的平滑随机运动维护在 `src/utils/visionMotion.js`，通过 `ambientMotion` 单独启用；离开视口或隐藏标签页时暂停，系统减少动态效果时隐藏。原有方向流线、扫描效果和鼠标倾斜不在这两处启用。
 - 桌面首屏标题的可见顶边、按钮底边与右图对齐；宽度小于 1180px 时上下排列。四个研究方向采用通栏 2 × 2 卡片，手机单列。
 - 首页 Explore Research 使用原深蓝填充；View Publications 改用浅蓝填充，保留原字体、尺寸、边框与圆角。论文列表标题移除额外的 940px 限宽，用满所在内容列；所有论文标题均无手动断行，长标题在列宽不足时自然换行，完整显示。
-- News 直接显示论文全名，点击标题进入关联论文；TOSEM 标签为 Journal。不提供 More 或会议地址；All news 保留。SemFaith 状态为 Accepted；News 底部说明和右侧 More 进入 `/news/archive`，按年份归档现有全部动态。所有新闻日期统一显示 YYYY-MM，不显示日；ICSE 2026 和 ASE 2025 标注 CCF A。
+- News 中的论文消息显示论文全名，点击标题进入关联论文；获奖等非论文动态使用独立标题，没有 `publicationId` 时不生成论文链接。TOSEM 标签为 Journal。不提供 More 或会议地址；All news 保留。SemFaith 状态为 Accepted；News 底部说明和右侧 More 进入 `/news/archive`，按年份归档现有全部动态。所有新闻日期统一显示 YYYY-MM，不显示日；ICSE 2026 和 ASE 2025 标注 CCF A。
 - 首页论文与项目的信息行右端放 More，标题也可点击；摘要下不排列 DOI / Code / 系统名链接。
 - 每篇论文有 `/publications/:id` 独立介绍；列表和详情的链接统一由 `PublicationLinks.vue` 显示：Paper 直接指向 DOI，GitHub 指向核心或复现代码，Project 指向项目应用介绍。缺失 DOI 时仍显示 Paper 占位入口，悬停、键盘聚焦或点击提示 Coming soon，不填入虚假 DOI 或让空 href 导致页面刷新。标题仍可进入论文详情。
 - Resources 依次展示 Research Applications、Research Insights、GitHub。应用保留 CMCS、TraceCoder、SemFaith、ChatREQ，名称与标题右侧 More 进入介绍；不显示类型标签或额外的 System overview / Paper / Code 行。Research Insights 首批为 REA 与 MASS 两篇英文介绍和洞见，复用应用卡片的双栏网格、字体、边框、圆角及填充色，窄屏单栏。首页资源区同时显示 Research Applications 与 Research Insights，两者标题使用完全相同的字体、25px 字号与字重；内页标题也使用相同 directory-heading 样式。每篇标题及右侧 More 进入 `/resources/insights/:id`。底部保留 GitHub 标题和 CSMA Research Group 仓库入口。
@@ -43,8 +43,9 @@
 
 | 内容 | 文件 | 维护要点 |
 | --- | --- | --- |
-| 新闻 | `src/data/news.js` | 时间倒序；同月先后使用 `order`；`publicationId` 关联论文。所有新闻日期统一使用 YYYY-MM。 |
+| 新闻 | `src/data/news.js`、`src/i18n/zh/news.js` | 时间倒序；同月先后使用 `order`；`publicationId` 仅用于关联真实论文，非论文动态省略该字段。所有新闻日期统一使用 YYYY-MM；获奖日期和级别依据证书等已确认材料。 |
 | 人员资料 | `src/data/people.js` | 保存已确认资料；合作研究者和校友原始记录保留，不转为在组成员。 |
+| 获奖荣誉 | `src/data/awards.js`、`src/i18n/zh/people.js` | 依据证书记录日期、项目、奖项与团队成员身份；`memberIds` 关联现有成员，`newsId` 关联获奖动态。个人页仅显示本人对应的奖项。 |
 | 人员展示 | `src/data/peopleHierarchy.js` | 当前成员仅展示有照片的记录；同一筛选用于首页、Members 和个人页路由；详情保留完整研究方向，预览只显示主要方向；`alumniProfiles` 读取原始 alumni 分类；补资料时保留现有 ID。 |
 | 论文 | `src/data/publications.js`、`src/utils/publicationDisplay.js` | 作者按确认顺序保留全名，统一以英文逗号和 and 连接；`rating` 在论文列表的会议名称下显示；`featured` 控制精选；`systemId` 指向论文框架，`applicationId` 指向项目应用；KGMAF 的应用为 ChatREQ。 |
 | 在研项目 | `src/data/proposalProjects.js` | 保留周期、公开题名中的 `[MASK]` 与已确认简介。 |
@@ -64,6 +65,10 @@
 | 布局 | `src/content.css`、`src/proposal-layout.css` | 内容页、说明性小标题、归档入口、More 提示、About 与窄屏排版；`style.css` 中的基础配色、填充与形状保留。 |
 
 News Archive 按年份整理全部现有动态，不虚构更早新闻；People Alumni 沿用原始已保存记录，目前包括 Wenguang Ye（2023–2026）；姓名已按核实的全名规范展示，年份与去向沿用既有记录。
+
+2026-12-09：依据两份日期为2026年12月的获奖证书，合并新增一条 CMIT 2026 祝贺动态（`cmit-2026-national-awards`）。《言出必行——面向电子信息制造柔性取放工位的具身智能任务执行系统》获第十四届全国大学生数字媒体科技作品及创意竞赛全国总决赛“移动与网络应用开发”类别一等奖，《诗映大唐》获同届全国总决赛“数字艺术与可视化设计”类别三等奖。英文标题与正文包含 Congratulations，中文版同步表达祝贺；日期使用证书月份 `2026-12`。英文项目简称使用拼音并保留中文原名。动态显示在中英文首页、News 和年度归档，不另建论文或项目页面。证书原图作为核对依据保留在原素材目录，网站正文概括已确认的获奖事实。
+
+同日，经用户确认将奖项补充到对应同学介绍：Changqing Wu（吴昌庆）对应《言出必行》一等奖；Yihang Wang（王翊航）对应《言出必行》一等奖和《诗映大唐》三等奖；Jiateng Guo（郭家腾）对应《诗映大唐》三等奖。三位同学的中英文个人介绍页新增“获奖荣誉 / Honors and Awards”，均明确为团队成员，并链接到同一条获奖动态。证书未提供具体分工，不推断队长或项目负责人身份；未在网站建立资料的其他获奖者不据此新增个人页。
 
 KGMAF 的 Paper 指向 ASE DOI，GitHub 使用 ChatREQ 仓库，Project 进入 `/projects/chatreq`。SemFaith 的 GitHub 使用 `https://github.com/CSMA-Research-Group/SemFaith`；网页地址不带 clone 用的 `.git` 后缀。
 

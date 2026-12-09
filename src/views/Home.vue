@@ -13,7 +13,7 @@
           <time :datetime="item.date">{{ t(item.date) }}</time>
           <div>
             <p class="home-news-meta">{{ t(item.venue) }}</p>
-            <PublicationTitle :title="item.title" :paper-id="item.publicationId" :to="'/publications/' + item.publicationId" />
+            <PublicationTitle :title="item.title" :paper-id="item.publicationId" :to="item.publicationId ? `/publications/${item.publicationId}` : ''" />
             <p>{{ t(item.summary || item.description) }}</p>
           </div>
         </article>

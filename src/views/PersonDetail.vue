@@ -14,6 +14,18 @@
         <div class="directory-heading"><h2>{{ t("Research Interests") }}</h2></div>
         <div class="tag-row"><span v-for="interest in person.interests" :key="interest">{{ t(interest) }}</span></div>
       </div>
+      <div v-if="relatedAwards.length" id="awards" class="person-profile-section">
+        <div class="directory-heading"><h2>{{ t("Honors and Awards") }}</h2></div>
+        <div class="details-copy">
+          <ul class="person-awards-list">
+            <li v-for="award in relatedAwards" :key="award.id">
+              <h3>{{ t(award.title) }} · <time :datetime="award.date">{{ t(award.date) }}</time></h3>
+              <p>{{ t(award.description) }}</p>
+              <RouterLink :to="`/news#${award.newsId}`">{{ t("Related news") }}</RouterLink>
+            </li>
+          </ul>
+        </div>
+      </div>
       <div v-if="relatedPapers.length" class="person-profile-section">
         <div class="directory-heading"><h2>{{ t("Publications") }}</h2></div>
         <div class="details-copy">
@@ -35,6 +47,12 @@ import { computed } from 'vue'
 import RouterLink from '../components/LocaleLink.vue'
 import PeopleCard from '../components/PeopleCard.vue'
 import { publications } from '../data/publications'
+import { awards } from '../data/awards'
 const props = defineProps({ person: { type: Object, required: true } })
 const relatedPapers = computed(() => publications.filter(paper => props.person.relatedPublicationIds?.includes(paper.id)))
+const relatedAwards = computed(() => awards.filter(award => award.memberIds.includes(props.person.id)))
 </script>
+
+<style scoped>
+.person-awards-list > li + li { margin-top: 24px; }
+</style>

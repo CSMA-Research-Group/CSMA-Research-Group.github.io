@@ -121,7 +121,7 @@ Paper titles and More open `/publications/:id`; each paper links to its supporti
 
 The 37 English pages have 37 corresponding Chinese pages, using `/zh` before the same route path. An unboxed language icon opens a menu with English and 简体中文; selection switches language, closes the menu, and keeps the current detail page, query parameters, and section anchor. A bare site entry follows the last explicitly selected language when browser storage is available; explicit English or Chinese URLs always take precedence.
 
-Facts, IDs, portraits, publication status, authorship, dates, and destinations remain shared in `src/data/`. Chinese display copy lives in `src/i18n/zh/`, grouped into interface, research, projects, people, publications, and insights. Dictionary keys are the English source text with whitespace normalized; update the corresponding key and Chinese translation whenever that source copy changes. Keep internal links in `LocaleLink.vue` so navigation stays in the selected language.
+Facts, IDs, portraits, publication status, authorship, dates, and destinations remain shared in `src/data/`. Chinese display copy lives in `src/i18n/zh/`, grouped into interface, research, projects, people, publications, insights, and news. Dictionary keys are the English source text with whitespace normalized; update the corresponding key and Chinese translation whenever that source copy changes. Keep internal links in `LocaleLink.vue` so navigation stays in the selected language.
 
 Formal publication titles retain their original spelling. Confirmed personal names use given name first and family name last, with each name part capitalized only at its first letter; multi-syllable given names stay together, such as Jiangping Huang. Apply the same display name in both languages. Papers also receive Chinese reading titles, abstracts, and contribution summaries. `PublicationTitle.vue` places the Chinese reading title first in Chinese lists and keeps the full official English title below; detail pages retain the official title as the main heading. Original paper figures and downloads are unchanged; their captions and alternative text are translated. Home and Research use the illustrated Chinese counterpart of the original English vision through `ChineseResearchVision.vue`, with interactive hotspots, gentle motion, and readable text links. `ImageViewer.vue` provides an in-page full-image dialog with fit/native-size views, keyboard dismissal, and focus restoration. Chinese typography and shared navigation layout are in `src/i18n.css`; the richer Chinese visual treatment is in `src/chinese-design.css`. See the [illustration record](docs/chinese-visual-design.md) for the asset, exact generation prompt, and interaction refinements.
 
@@ -173,13 +173,15 @@ Use publication metadata for names, affiliations, and emails. Add homepage links
 
 Weidong Yuan's profile at `/people/weidong-yuan` links to SemFaith through `relatedPublicationIds`. His introduction and research interests summarize that paper's work on semantic faithfulness in LLM-generated classical-to-modern Chinese restatements. The profile also records his user-confirmed project award under the Undergraduate Research Training Program; the project title, year, level, and his role have not been provided. His portrait is an unchanged copy of the supplied `Weidong_YUAN.jpg`; no degree, enrollment year, affiliation, or personal homepage is inferred.
 
+Maintain certificate-backed team awards in `src/data/awards.js`, with Chinese display copy in `src/i18n/zh/people.js`. `memberIds` maps each award to confirmed member profiles; `newsId` links to its announcement. Profiles show an Honors and Awards section only when they have matching records. For CMIT 2026, Changqing Wu and Yihang Wang are members of the First Prize team for Yan Chu Bi Xing; Yihang Wang and Jiateng Guo are members of the Third Prize team for Shi Ying Da Tang. Do not infer team leadership from name order or create member profiles solely from a certificate roster.
+
 ## Updating News
 
 Edit `src/data/news.js`. News entries should use confirmed dates, past tense for events that already happened, and structured fields such as `venue`, `location`, `type`, and `paperTitle`.
 
 The homepage displays the latest entries from this data file; the News page displays the full archive.
 
-News titles open the related paper introduction through `publicationId`. Do not add separate More links or conference addresses to news cards.
+Paper-related news titles open the related paper introduction through `publicationId`. Awards and other entries without a related paper render as plain headings in both languages. Add their Chinese display copy to `src/i18n/zh/news.js`. Do not add separate More links or conference addresses to news cards.
 
 ## Paper PDFs and Overleaf Input
 

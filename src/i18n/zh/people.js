@@ -1,4 +1,10 @@
 export const people = {
+  'Honors and Awards': '获奖荣誉',
+  'Related news': '相关动态',
+  'First Prize · National Finals': '全国总决赛一等奖',
+  'Third Prize · National Finals': '全国总决赛三等奖',
+  'Team member for “Yan Chu Bi Xing” (言出必行), an embodied intelligence system for task execution at flexible pick-and-place workstations in electronics manufacturing. The project received First Prize in Mobile and Network Application Development at the 2026 national finals of the 14th China College Student Digital Media Technology Works and Creativity Competition.': '作为《言出必行——面向电子信息制造柔性取放工位的具身智能任务执行系统》团队成员，获2026年第十四届全国大学生数字媒体科技作品及创意竞赛全国总决赛“移动与网络应用开发”类别一等奖。',
+  'Team member for “Shi Ying Da Tang” (诗映大唐). The project received Third Prize in Digital Art and Visualization Design at the 2026 national finals of the 14th China College Student Digital Media Technology Works and Creativity Competition.': '作为《诗映大唐》团队成员，获2026年第十四届全国大学生数字媒体科技作品及创意竞赛全国总决赛“数字艺术与可视化设计”类别三等奖。',
   'He studies experience preservation and reuse in agent-assisted code generation, debugging, and repair. His work compares working, episodic, and long-term memory, focusing on what agents retain and how that information is organized, retrieved, and updated. He explores how validated repair knowledge can be reused across tasks, with attention to the conditions under which past experience remains relevant and reliable.': '研究智能体辅助代码生成、调试与修复中的经验保存和复用，比较工作记忆、情景记忆与长期记忆的内容、组织、检索和更新机制。探索如何跨任务复用经过验证的修复知识，并关注历史经验保持相关性与可靠性所需的条件。',
   'Master’s': '硕士',
   'Doctoral studies at Wuhan University': '在武汉大学攻读博士学位',
