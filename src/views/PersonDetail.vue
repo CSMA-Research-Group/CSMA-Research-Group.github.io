@@ -19,9 +19,9 @@
         <div class="details-copy">
           <ul class="person-awards-list">
             <li v-for="award in relatedAwards" :key="award.id">
-              <h3>{{ t(award.title) }} · <time :datetime="award.date">{{ t(award.date) }}</time></h3>
+              <h3><RouterLink :to="`/news/${award.newsId}#${award.id}`">{{ t(award.title) }}</RouterLink> · <time :datetime="award.date">{{ t(award.date) }}</time></h3>
               <p>{{ t(award.description) }}</p>
-              <RouterLink :to="`/news#${award.newsId}`">{{ t("Related news") }}</RouterLink>
+              <RouterLink :to="`/news/${award.newsId}#${award.id}`">{{ t("Related news") }}</RouterLink>
             </li>
           </ul>
         </div>

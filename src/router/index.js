@@ -8,6 +8,7 @@ import Publications from '../views/Publications.vue'
 import People from '../views/People.vue'
 import News from '../views/News.vue'
 import NewsArchive from '../views/NewsArchive.vue'
+import NewsDetail from '../views/NewsDetail.vue'
 import Alumni from '../views/Alumni.vue'
 import Resources from '../views/Resources.vue'
 import InsightDetail from '../views/InsightDetail.vue'
@@ -19,11 +20,19 @@ import { peopleProfiles } from '../data/peopleHierarchy'
 import { publications } from '../data/publications'
 import { systemProfiles } from '../data/systems'
 import { researchInsights } from '../data/researchInsights'
+import { newsItems } from '../data/news'
 
 const defaultDescription =
   'CSMA Research Group studies cognitive and collaborative intelligence for intelligent software, robotics, and grounded applications.'
 
 const canonicalRoutes = [
+  ...newsItems.filter(item => item.article).map(item => ({
+    path: `/news/${item.id}`,
+    name: `news-${item.id}`,
+    component: NewsDetail,
+    props: { item },
+    meta: { title: `${item.title} | CSMA Research Group`, description: item.summary || item.description },
+  })),
   ...researchInsights.items.map(article => ({
     path: `/resources/insights/${article.id}`,
     name: `insight-${article.id}`,

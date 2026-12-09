@@ -13,8 +13,9 @@
           <time :datetime="item.date">{{ t(item.date) }}</time>
           <div>
             <p class="home-news-meta">{{ t(item.venue) }}</p>
-            <PublicationTitle :title="item.title" :paper-id="item.publicationId" :to="item.publicationId ? `/publications/${item.publicationId}` : ''" />
+            <PublicationTitle :title="item.title" :paper-id="item.publicationId" :to="newsPath(item)" />
             <p>{{ t(item.summary || item.description) }}</p>
+            <NewsImages :item="item" />
           </div>
         </article>
       </div>
@@ -102,6 +103,8 @@ import homeVisionImage from '../assets/figures/csma-home-research-vision.png'
 import HomePeoplePreview from '../components/HomePeoplePreview.vue'
 import SystemResources from '../components/SystemResources.vue'
 import ResearchInsights from '../components/ResearchInsights.vue'
+import NewsImages from '../components/NewsImages.vue'
+import { newsPath } from '../utils/newsDisplay'
 import { newsItems } from '../data/news'
 import { researchInsights } from '../data/resources'
 import { proposalProjects } from '../data/proposalProjects'

@@ -3,9 +3,14 @@ const items = [
     "id": "cmit-2026-national-awards",
     "date": "2026-12",
     "title": "Congratulations! First and Third Prizes at CMIT 2026",
+    "summary": "Congratulations to two student teams on First and Third Prizes at the CMIT 2026 national finals, for “Yan Chu Bi Xing” (言出必行) and “Shi Ying Da Tang” (诗映大唐), respectively.",
     "description": "Two student teams won awards at the 2026 national finals of the 14th China College Student Digital Media Technology Works and Creativity Competition. “Yan Chu Bi Xing” (言出必行), an embodied intelligence system for executing tasks at flexible pick-and-place workstations in electronics manufacturing, won First Prize in Mobile and Network Application Development. “Shi Ying Da Tang” (诗映大唐) won Third Prize in Digital Art and Visualization Design. Congratulations to all team members and their supervisors!",
     "tag": "Awards",
-    "venue": "CMIT 2026 · National Finals"
+    "venue": "CMIT 2026 · National Finals",
+    "article": {
+      "awardIds": ["cmit-2026-yan-chu-bi-xing", "cmit-2026-shi-ying-da-tang"],
+      "closing": "Congratulations to all team members and their supervisors! These awards recognize student projects spanning embodied task execution and digital art and visualization."
+    }
   },
   {
     "id": "semfaith-pricai-2026-accepted",

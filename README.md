@@ -105,7 +105,8 @@ Most public website content is stored in `src/data/`:
 - `src/data/publications.js`: publication metadata, tags, DOI/code/PDF links, summaries, and contribution highlights
 - `src/data/people.js`: confirmed profiles and retained collaborator/alumni records
 - `src/data/peopleHierarchy.js`: one public Members directory filtered to profiles with photos, full research interests, and homepage selection
-- `src/data/news.js`: dated news entries with venue, location, type, and paper title
+- `src/data/news.js`: dated news entries, summaries, paper links, and optional illustrated articles
+- `src/data/awards.js`: confirmed team awards, project introductions, certificate excerpts, and member relations
 - `src/data/resources.js`: supplementary repository links and retained resource records
 - `src/data/researchInsights.js`: Research Insights articles, group perspectives, and primary sources
 
@@ -115,11 +116,13 @@ Both language versions cover the research vision, News, Publications, projects, 
 
 Paper titles and More open `/publications/:id`; each paper links to its supporting system at `/projects/:id`. Resource names and More open the same system introductions. Portraits and names open `/people/:id`, where a personal homepage appears only when supplied. People uses one Members directory without advisor/student categories. The Chinese directory adds research-area filters and result counts. Only members with photos currently appear on the homepage, in the directory, and at individual profile routes; records awaiting photos remain in the source data.
 
+Illustrated news opens `/news/:id` and its `/zh/news/:id` counterpart. The CMIT 2026 article presents both awards, project descriptions, categories, team members, supervisors, and expandable certificate excerpts. News headline links and picture previews on both homepages, News, and the annual archive open this article; member honors link directly to the relevant award section.
+
 `src/proposal-layout.css` contains the approved layout refinements. Keep the original font, color, card, vision, and globe styles. On desktop, the visible title top and button bottoms align with the image frame; below 1180px, the hero stacks vertically. See [`docs/content-maintenance.md`](docs/content-maintenance.md) for the current content and link rules.
 
 ## Chinese and English content
 
-The 37 English pages have 37 corresponding Chinese pages, using `/zh` before the same route path. An unboxed language icon opens a menu with English and 简体中文; selection switches language, closes the menu, and keeps the current detail page, query parameters, and section anchor. A bare site entry follows the last explicitly selected language when browser storage is available; explicit English or Chinese URLs always take precedence.
+The 38 English pages have 38 corresponding Chinese pages, using `/zh` before the same route path. An unboxed language icon opens a menu with English and 简体中文; selection switches language, closes the menu, and keeps the current detail page, query parameters, and section anchor. A bare site entry follows the last explicitly selected language when browser storage is available; explicit English or Chinese URLs always take precedence.
 
 Facts, IDs, portraits, publication status, authorship, dates, and destinations remain shared in `src/data/`. Chinese display copy lives in `src/i18n/zh/`, grouped into interface, research, projects, people, publications, insights, and news. Dictionary keys are the English source text with whitespace normalized; update the corresponding key and Chinese translation whenever that source copy changes. Keep internal links in `LocaleLink.vue` so navigation stays in the selected language.
 
@@ -173,7 +176,7 @@ Use publication metadata for names, affiliations, and emails. Add homepage links
 
 Weidong Yuan's profile at `/people/weidong-yuan` links to SemFaith through `relatedPublicationIds`. His introduction and research interests summarize that paper's work on semantic faithfulness in LLM-generated classical-to-modern Chinese restatements. The profile also records his user-confirmed project award under the Undergraduate Research Training Program; the project title, year, level, and his role have not been provided. His portrait is an unchanged copy of the supplied `Weidong_YUAN.jpg`; no degree, enrollment year, affiliation, or personal homepage is inferred.
 
-Maintain certificate-backed team awards in `src/data/awards.js`, with Chinese display copy in `src/i18n/zh/people.js`. `memberIds` maps each award to confirmed member profiles; `newsId` links to its announcement. Profiles show an Honors and Awards section only when they have matching records. For CMIT 2026, Changqing Wu and Yihang Wang are members of the First Prize team for Yan Chu Bi Xing; Yihang Wang and Jiateng Guo are members of the Third Prize team for Shi Ying Da Tang. Do not infer team leadership from name order or create member profiles solely from a certificate roster.
+Maintain certificate-backed team awards in `src/data/awards.js`, with profile copy in `src/i18n/zh/people.js` and article copy in `src/i18n/zh/news.js`. `memberIds` maps each award to confirmed member profiles; `newsId` links to its article, with the award ID as its section anchor. Profiles show an Honors and Awards section only when they have matching records. For CMIT 2026, Changqing Wu and Yihang Wang are members of the First Prize team for Yan Chu Bi Xing; Yihang Wang and Jiateng Guo are members of the Third Prize team for Shi Ying Da Tang. Do not infer team leadership from name order or create member profiles solely from a certificate roster.
 
 ## Updating News
 
@@ -181,7 +184,7 @@ Edit `src/data/news.js`. News entries should use confirmed dates, past tense for
 
 The homepage displays the latest entries from this data file; the News page displays the full archive.
 
-Paper-related news titles open the related paper introduction through `publicationId`. Awards and other entries without a related paper render as plain headings in both languages. Add their Chinese display copy to `src/i18n/zh/news.js`. Do not add separate More links or conference addresses to news cards.
+The shared `newsPath` helper sends entries with `article` content to `/news/:id`, paper news to its `publicationId`, and entries without either destination to plain headings. `NewsImages.vue` displays certificate previews for illustrated award news. Add Chinese display copy to `src/i18n/zh/news.js`. Do not add separate More links or conference addresses to news cards. For certificates, publish only the user-approved cropped excerpts in `public/news/`; keep the originals outside the website. See [the certificate excerpt record](docs/news-awards-20261209.md).
 
 ## Paper PDFs and Overleaf Input
 

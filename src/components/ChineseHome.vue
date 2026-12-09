@@ -28,8 +28,9 @@
           <ol>
             <li v-for="item in newsItems.slice(0, 4)" :key="item.id">
               <div class="academic-news-meta"><time :datetime="item.date">{{ item.date }}</time><span>{{ t(item.venue || item.tag) }}</span></div>
-              <h4><RouterLink v-if="item.publicationId" :to="`/publications/${item.publicationId}`">{{ publicationTitles[item.publicationId] || t(item.title) }}</RouterLink><template v-else>{{ t(item.title) }}</template></h4>
+              <h4><RouterLink v-if="newsPath(item)" :to="newsPath(item)">{{ publicationTitles[item.publicationId] || t(item.title) }}</RouterLink><template v-else>{{ t(item.title) }}</template></h4>
               <p>{{ t(item.summary || item.description) }}</p>
+              <NewsImages :item="item" />
             </li>
           </ol>
           <RouterLink class="academic-archive-link" to="/news/archive">浏览历年动态 <span aria-hidden="true">→</span></RouterLink>
@@ -101,6 +102,8 @@ import MemberTeaser from './MemberTeaser.vue'
 import ChineseResearchVision from './ChineseResearchVision.vue'
 import ResearchSystemCard from './ResearchSystemCard.vue'
 import ResearchThemeMark from './ResearchThemeMark.vue'
+import NewsImages from './NewsImages.vue'
+import { newsPath } from '../utils/newsDisplay'
 import { t } from '../i18n'
 import { siteInfo } from '../data/site'
 import { researchNarrative, getResearchAreaDisplayTitle } from '../data/researchPresentation'

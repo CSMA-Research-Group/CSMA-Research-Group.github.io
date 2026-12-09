@@ -4,8 +4,9 @@
       <div class="news-dateline"><time :datetime="item.date">{{ t(item.date) }}</time><span>{{ t(item.tag) }}</span></div>
       <div class="news-copy">
         <p v-if="item.venue" class="content-kicker">{{ t(item.venue) }}</p>
-        <PublicationTitle :title="item.title" :paper-id="item.publicationId" :to="item.publicationId ? `/publications/${item.publicationId}` : ''" level="h2" />
+        <PublicationTitle :title="item.title" :paper-id="item.publicationId" :to="newsPath(item)" level="h2" />
         <p>{{ t(item.summary || item.description) }}</p>
+        <NewsImages :item="item" />
       </div>
     </article>
   </div>
@@ -13,5 +14,7 @@
 <script setup>
 import { t } from '../i18n'
 import PublicationTitle from './PublicationTitle.vue'
+import NewsImages from './NewsImages.vue'
+import { newsPath } from '../utils/newsDisplay'
 defineProps({ items: { type: Array, required: true } })
 </script>

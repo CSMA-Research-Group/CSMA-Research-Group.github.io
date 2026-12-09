@@ -51,7 +51,7 @@ after(async () => { await server?.close() })
 
 test('every English page has a Chinese counterpart with the same content record', () => {
   const english = routes.filter(route => route.component && route.meta.language === 'en')
-  assert.equal(english.length, 37)
+  assert.equal(english.length, 38)
   for (const route of english) {
     const counterpart = routes.find(item => item.path === localizedPath(route.path, 'zh'))
     assert.equal(counterpart.component, route.component, route.path)
@@ -70,6 +70,8 @@ test('Chinese navigation stays in Chinese; deep links preserve query and anchor'
     if (!path.startsWith('/zh')) continue
     for (const link of page.links) {
       if (link.hreflang || !link.href?.startsWith('/') || link.href.startsWith('/src/assets/')) continue
+      // Public image/download URLs are shared assets, not language-specific pages.
+      if (/\.(pdf|png|jpe?g|svg|webp)(?:\?|#|$)/i.test(link.href)) continue
       assert.match(link.href, /^\/zh(?:\/|#|$)/, `${path}: ${link.href}`)
       const router = createSiteRouter(createMemoryHistory())
       assert.ok(router.resolve(link.href).matched.some(route => !route.path.includes(':pathMatch')), `${path}: broken ${link.href}`)
@@ -137,6 +139,37 @@ test('member email, portrait and publication identity survive language changes',
   }
   for (const paper of publications) assert.ok(rendered.get(`/zh/publications/${paper.id}`).texts.includes(paper.title))
   assert.ok(rendered.get('/zh/people/weidong-yuan').texts.includes('· 已录用'))
+})
+
+test('award news opens its illustrated article and member honors target the corresponding project', () => {
+  const expectedAwards = {
+    'changqing-wu': ['cmit-2026-yan-chu-bi-xing'],
+    'yihang-wang': ['cmit-2026-yan-chu-bi-xing', 'cmit-2026-shi-ying-da-tang'],
+    'jiateng-guo': ['cmit-2026-shi-ying-da-tang'],
+  }
+  for (const language of ['en', 'zh']) {
+    const articlePath = localizedPath('/news/cmit-2026-national-awards', language)
+    const article = rendered.get(articlePath)
+    assert.ok(article, `${language}: missing news article`)
+    assert.deepEqual([...new Set(article.images.map(image => image.src))], [
+      '/news/cmit-2026/first-prize-certificate-excerpt.png',
+      '/news/cmit-2026/third-prize-certificate-excerpt.png',
+    ])
+    for (const path of ['/', '/news', '/news/archive']) {
+      const page = rendered.get(localizedPath(path, language))
+      assert.ok(page.links.some(link => link.href === articlePath), `${path}: headline opens article`)
+      assert.ok(page.images.some(image => image.src.endsWith('first-prize-certificate-excerpt.png')), `${path}: missing image preview`)
+    }
+    for (const [memberId, awardIds] of Object.entries(expectedAwards)) {
+      const person = rendered.get(localizedPath(`/people/${memberId}`, language))
+      for (const awardId of awardIds) {
+        assert.ok(article.ids.includes(awardId))
+        assert.ok(person.links.some(link => link.href === `${articlePath}#${awardId}`), `${memberId}: wrong award destination`)
+      }
+      assert.ok(article.links.some(link => link.href === localizedPath(`/people/${memberId}`, language)))
+    }
+    assert.ok(!article.texts.some(text => /重庆邮电大学|Chongqing University of Posts/i.test(text)))
+  }
 })
 
 test('language preference works when storage is unavailable and translations keep numeric values', () => {

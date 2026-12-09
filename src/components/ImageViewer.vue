@@ -1,13 +1,13 @@
 <template>
   <button ref="triggerRef" class="image-viewer-trigger" type="button" aria-haspopup="dialog" @click="openViewer">
-    {{ t('View full image') }} <span aria-hidden="true">↗</span>
+    {{ t(triggerLabel) }} <span aria-hidden="true">↗</span>
   </button>
   <dialog ref="dialogRef" class="image-viewer" :aria-labelledby="headingId" @close="finishClose" @click="closeBackdrop" @keydown.tab="keepFocusInside">
     <div class="image-viewer-toolbar">
       <h2 :id="headingId">{{ title }}</h2>
       <div class="image-viewer-actions">
         <button type="button" :aria-pressed="zoomed" @click="zoomed = !zoomed">{{ t(zoomed ? 'Fit to screen' : 'Actual size') }}</button>
-        <a :href="src" target="_blank" rel="noopener noreferrer">{{ t('Open original image') }} <span aria-hidden="true">↗</span></a>
+        <a :href="src" target="_blank" rel="noopener noreferrer">{{ t(openLabel) }} <span aria-hidden="true">↗</span></a>
         <button type="button" autofocus class="image-viewer-close" @click="closeViewer">{{ t('Close') }} <span aria-hidden="true">×</span></button>
       </div>
     </div>
@@ -23,7 +23,13 @@ import { onBeforeUnmount, ref, useId, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { t } from '../i18n'
 
-defineProps({ src: { type: String, required: true }, alt: { type: String, required: true }, title: { type: String, required: true } })
+defineProps({
+  src: { type: String, required: true },
+  alt: { type: String, required: true },
+  title: { type: String, required: true },
+  triggerLabel: { type: String, default: 'View full image' },
+  openLabel: { type: String, default: 'Open original image' },
+})
 const route = useRoute()
 const headingId = `image-viewer-${useId()}`
 const dialogRef = ref(null)
