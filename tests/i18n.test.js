@@ -51,7 +51,7 @@ after(async () => { await server?.close() })
 
 test('every English page has a Chinese counterpart with the same content record', () => {
   const english = routes.filter(route => route.component && route.meta.language === 'en')
-  assert.equal(english.length, 38)
+  assert.equal(english.length, 39)
   for (const route of english) {
     const counterpart = routes.find(item => item.path === localizedPath(route.path, 'zh'))
     assert.equal(counterpart.component, route.component, route.path)
@@ -169,6 +169,39 @@ test('award news opens its illustrated article and member honors target the corr
       assert.ok(article.links.some(link => link.href === localizedPath(`/people/${memberId}`, language)))
     }
     assert.ok(!article.texts.some(text => /重庆邮电大学|Chongqing University of Posts/i.test(text)))
+  }
+})
+
+test('AIC award leads both news feeds and credits only its confirmed team and supervisor', () => {
+  const excerpt = '/news/aic-2026/second-prize-certificate-excerpt.png'
+  const awardId = 'aic-2026-ai-scenario-innovation'
+  for (const language of ['en', 'zh']) {
+    const local = path => localizedPath(path, language)
+    const path = local('/news/aic-2026-national-award')
+    const article = rendered.get(path)
+    assert.ok(article.ids.includes(awardId))
+    assert.deepEqual([...new Set(article.images.map(image => image.src))], [excerpt])
+    assert.ok(article.links.some(link => link.href === excerpt))
+    assert.doesNotMatch(article.texts.join(' '), /重庆邮电大学|Chongqing University of Posts|言出必行|Yan Chu Bi Xing|CMIT/i)
+    const credits = language === 'zh'
+      ? ['吴昌庆', '王翊航', '汤于恩', '黄江平', '算法创新赛', 'AI+场景创新', '全国总决赛二等奖']
+      : ['Changqing Wu', 'Yihang Wang', 'Yuen Tang', 'Jiangping Huang', 'Algorithm Innovation', 'AI + Scenario Innovation', 'Second Prize · National Finals']
+    for (const text of credits) assert.ok(article.texts.includes(text), text)
+    for (const origin of ['/', '/news', '/news/archive']) {
+      const page = rendered.get(local(origin))
+      const headlines = page.links.map(link => link.href)
+      assert.ok(headlines.includes(path) && headlines.indexOf(path) < headlines.indexOf(local('/news/cmit-2026-national-awards')))
+      assert.ok(headlines.includes(path + '#' + awardId))
+      assert.equal(page.images.filter(image => image.src === excerpt).length, 1)
+    }
+    const profiles = ['changqing-wu', 'yihang-wang']
+    for (const id of [...profiles, 'jiangping-huang']) {
+      assert.ok(article.links.some(link => link.href === local('/people/' + id)))
+    }
+    for (const [route, page] of rendered) {
+      if (!route.startsWith(local('/people/'))) continue
+      assert.equal(page.links.some(link => link.href === path + '#' + awardId), profiles.includes(route.split('/').pop()), route)
+    }
   }
 })
 

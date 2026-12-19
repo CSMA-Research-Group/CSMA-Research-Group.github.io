@@ -1,5 +1,19 @@
 const items = [
   {
+    "id": "aic-2026-national-award",
+    "date": "2026-12",
+    "order": 1,
+    "title": "Changqing Wu, Yihang Wang, and Yuen Tang win Second\u00a0Prize at the AIC\u00a02026 National Finals",
+    "summary": "The team, supervised by Jiangping Huang, earned the award in the Algorithm Innovation track (AI + Scenario Innovation).",
+    "description": "Under the supervision of Jiangping Huang, the team won Second Prize in the Algorithm Innovation track (AI + Scenario Innovation) at the national finals of the 8th Global Campus Artificial Intelligence Algorithm Elite Competition.",
+    "tag": "Awards",
+    "venue": "AIC 2026 · National Finals",
+    "article": {
+      "awardIds": ["aic-2026-ai-scenario-innovation"],
+      "closing": "Congratulations to Changqing Wu, Yihang Wang, Yuen Tang, and their supervisor!"
+    }
+  },
+  {
     "id": "cmit-2026-national-awards",
     "date": "2026-12",
     "title": "Congratulations! First and Third Prizes at CMIT 2026",

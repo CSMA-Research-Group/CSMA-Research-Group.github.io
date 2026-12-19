@@ -5,7 +5,7 @@
       <h1>{{ t(item.title) }}</h1>
       <p>{{ t(item.description) }}</p>
       <nav class="section-index" :aria-label="t('Article sections')">
-        <RouterLink v-for="award in articleAwards" :key="award.id" :to="`${articlePath}#${award.id}`">{{ t(award.projectName) }}</RouterLink>
+        <RouterLink v-for="award in articleAwards" :key="award.id" :to="`${articlePath}#${award.id}`">{{ t(award.projectName || award.category) }}</RouterLink>
         <RouterLink to="/news">{{ t('← Back to News') }}</RouterLink>
       </nav>
     </header>
@@ -14,11 +14,11 @@
       <section v-for="award in articleAwards" :id="award.id" :key="award.id" class="award-report" :aria-labelledby="`${award.id}-title`">
         <div class="award-copy">
           <p class="award-kicker">{{ t(award.title) }}</p>
-          <h2 :id="`${award.id}-title`">{{ t(award.projectName) }}</h2>
-          <p class="award-subtitle">{{ t(award.projectSubtitle) }}</p>
-          <div class="details-copy"><p>{{ t(award.projectIntroduction) }}</p></div>
+          <h2 :id="`${award.id}-title`">{{ t(award.projectName || award.category) }}</h2>
+          <p v-if="award.projectSubtitle" class="award-subtitle">{{ t(award.projectSubtitle) }}</p>
+          <div v-if="award.projectIntroduction" class="details-copy"><p>{{ t(award.projectIntroduction) }}</p></div>
           <dl class="award-facts">
-            <div><dt>{{ t('Competition category') }}</dt><dd>{{ t(award.category) }}</dd></div>
+            <div v-if="award.projectName && award.category"><dt>{{ t('Competition category') }}</dt><dd>{{ t(award.category) }}</dd></div>
             <div><dt>{{ t('Competition track') }}</dt><dd>{{ t(award.track) }}</dd></div>
             <div>
               <dt>{{ t('Team members') }}</dt>
@@ -28,7 +28,7 @@
               </li></ul></dd>
             </div>
             <div>
-              <dt>{{ t('Supervisors') }}</dt>
+              <dt>{{ t(award.supervisors.length === 1 ? 'Supervisor' : 'Supervisors') }}</dt>
               <dd><ul class="award-credits"><li v-for="supervisor in award.supervisors" :key="supervisor.name">
                 <RouterLink v-if="supervisor.memberId" :to="`/people/${supervisor.memberId}`">{{ creditName(supervisor) }}</RouterLink>
                 <span v-else>{{ creditName(supervisor) }}</span>
@@ -69,7 +69,7 @@ const imageSrc = src => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`
 </script>
 
 <style scoped>
-.news-detail-page .page-hero h1 { max-width: 1000px; line-height: 1.3; }
+.news-detail-page .page-hero h1 { max-width: 1000px; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .news-detail-page .page-hero > p:not(.eyebrow) { max-width: 1000px; }
 .news-detail-page .eyebrow { display: flex; align-items: baseline; gap: 12px; }
 .news-article-body { padding-top: 42px; }

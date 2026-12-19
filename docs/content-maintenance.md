@@ -18,7 +18,7 @@
 - 两处新图均启用轻量动效：中央水平光环每隔约 12–22 秒随机选择转速、方向与轻微倾角，平滑变速和换向，目标转速相当于每圈约 24–40 秒；较细的第二段光弧同步绕行，外侧光环约 42 秒一周，各区域插图内有 18 个小光点轻微明暗变化，窄屏减少光点。底图保持静止，保留热点提示与方向链接。新的动效组件为 `ResearchVisionMotion.vue`，水平光环的平滑随机运动维护在 `src/utils/visionMotion.js`，通过 `ambientMotion` 单独启用；离开视口或隐藏标签页时暂停，系统减少动态效果时隐藏。原有方向流线、扫描效果和鼠标倾斜不在这两处启用。
 - 桌面首屏标题的可见顶边、按钮底边与右图对齐；宽度小于 1180px 时上下排列。四个研究方向采用通栏 2 × 2 卡片，手机单列。
 - 首页 Explore Research 使用原深蓝填充；View Publications 改用浅蓝填充，保留原字体、尺寸、边框与圆角。论文列表标题移除额外的 940px 限宽，用满所在内容列；所有论文标题均无手动断行，长标题在列宽不足时自然换行，完整显示。
-- News 中的论文消息显示论文全名，点击标题进入关联论文；带 `article` 的图文动态标题进入 `/news/:id`。获奖新闻在中英文首页、News 与归档显示两张证书节选预览，图片链接定位到详情页的对应奖项；没有文章或论文关联的消息才使用普通标题。TOSEM 标签为 Journal。不提供 More 或会议地址；All news 保留。SemFaith 状态为 Accepted；News 底部说明和右侧 More 进入 `/news/archive`，按年份归档现有全部动态。所有新闻日期统一显示 YYYY-MM，不显示日；ICSE 2026 和 ASE 2025 标注 CCF A。
+- News 中的论文消息显示论文全名，点击标题进入关联论文；带 `article` 的图文动态标题进入 `/news/:id`。获奖新闻在中英文首页、News 与归档按奖项显示证书节选预览，图片链接定位到详情页的对应奖项；没有文章或论文关联的消息才使用普通标题。TOSEM 标签为 Journal。不提供 More 或会议地址；All news 保留。SemFaith 状态为 Accepted；News 底部说明和右侧 More 进入 `/news/archive`，按年份归档现有全部动态。所有新闻日期统一显示 YYYY-MM，不显示日；ICSE 2026 和 ASE 2025 标注 CCF A。
 - 首页论文与项目的信息行右端放 More，标题也可点击；摘要下不排列 DOI / Code / 系统名链接。
 - 每篇论文有 `/publications/:id` 独立介绍；列表和详情的链接统一由 `PublicationLinks.vue` 显示：Paper 直接指向 DOI，GitHub 指向核心或复现代码，Project 指向项目应用介绍。缺失 DOI 时仍显示 Paper 占位入口，悬停、键盘聚焦或点击提示 Coming soon，不填入虚假 DOI 或让空 href 导致页面刷新。标题仍可进入论文详情。
 - Resources 依次展示 Research Applications、Research Insights、GitHub。应用保留 CMCS、TraceCoder、SemFaith、ChatREQ，名称与标题右侧 More 进入介绍；不显示类型标签或额外的 System overview / Paper / Code 行。Research Insights 首批为 REA 与 MASS 两篇英文介绍和洞见，复用应用卡片的双栏网格、字体、边框、圆角及填充色，窄屏单栏。首页资源区同时显示 Research Applications 与 Research Insights，两者标题使用完全相同的字体、25px 字号与字重；内页标题也使用相同 directory-heading 样式。每篇标题及右侧 More 进入 `/resources/insights/:id`。底部保留 GitHub 标题和 CSMA Research Group 仓库入口。
@@ -65,6 +65,10 @@
 | 布局 | `src/content.css`、`src/proposal-layout.css` | 内容页、说明性小标题、归档入口、More 提示、About 与窄屏排版；`style.css` 中的基础配色、填充与形状保留。 |
 
 News Archive 按年份整理全部现有动态，不虚构更早新闻；People Alumni 沿用原始已保存记录，目前包括 Wenguang Ye（2023–2026）；姓名已按核实的全名规范展示，年份与去向沿用既有记录。
+
+2026-12-19，新增中英文 AIC 全国总决赛二等奖动态（`aic-2026-national-award`）。证书落款为 2026 年 12 月，按原顺序列出吴昌庆、王翊航、汤于恩和指导教师黄江平。仅吴昌庆、王翊航的个人页新增该项荣誉。证书没有作品名，详情页以“AI+场景创新”为小标题，赛道为“算法创新赛”。同月按 `order` 将本条排在 CMIT 之前。
+
+证书原件留在网站外。用 Poppler 在 1440 像素页宽下直接渲染 PDF 首页顶部 1440 × 1040 像素，保存为 `public/news/aic-2026/second-prize-certificate-excerpt.png`。预览和放大均使用同一节选，仅展示赛事与奖项信息，未重绘。原件 SHA-256 为 `d350a349f663969710219b8c501ae0cbe379019bca6f710c4aecc8f80e7b260d`，节选为 `85b4db6202b56ac69a22bb6a2c0bbf45033949cf2bf9eb5244546fa14e1a912b`。
 
 2026-12-09：依据两份日期为2026年12月的获奖证书，合并新增一条 CMIT 2026 祝贺动态（`cmit-2026-national-awards`）。《言出必行——面向电子信息制造柔性取放工位的具身智能任务执行系统》获第十四届全国大学生数字媒体科技作品及创意竞赛全国总决赛“移动与网络应用开发”类别一等奖，《诗映大唐》获同届全国总决赛“数字艺术与可视化设计”类别三等奖。英文标题与正文包含 Congratulations，中文版同步表达祝贺；日期使用证书月份 `2026-12`。英文项目简称使用拼音并保留中文原名。动态显示在中英文首页、News 和年度归档，不另建论文或项目页面。证书原图作为核对依据保留在原素材目录，网站正文概括已确认的获奖事实。
 
@@ -175,7 +179,7 @@ git diff --check
 
 `dist/` 是本仓库跟踪的构建产物。源代码更新后运行默认生产构建，使 `dist/index.html` 与最新哈希资源一致。
 
-`tests/i18n.test.js` 渲染全部 76 个页面，检查中英文覆盖、各中文页面内部链接与对应英文锚点、本地图片和下载文件、页面 ID 唯一性、姓名和正式论文元数据保留、邮箱和照片一致性，以及 SemFaith 的已录用状态。获奖新闻另检查首页、News、归档进入图文详情、两张证书节选、三位成员的奖项锚点和双向资料链接。新增页面时同时审阅中文版并更新页面数量断言；新增英文原文时补充译文，不能以放宽未翻译文本检查来代替翻译。
+`tests/i18n.test.js` 渲染全部 78 个页面，检查中英文覆盖、各中文页面内部链接与对应英文锚点、本地图片和下载文件、页面 ID 唯一性、姓名和正式论文元数据保留、邮箱和照片一致性，以及 SemFaith 的已录用状态。获奖新闻另检查首页、News、归档进入图文详情、三张证书节选、三位成员的奖项锚点和双向资料链接。新增页面时同时审阅中文版并更新页面数量断言；新增英文原文时补充译文，不能以放宽未翻译文本检查来代替翻译。
 
 SemFaith 当前为 PRICAI 2026 Accepted（已录用），尚无 DOI 和正式出版信息。DOI 留空符合当前阶段，不列为需要补交的资料；保持已录用状态，Paper 入口继续显示 Coming soon／待公开，待正式信息公布并确认后再更新。作者和 GitHub 已确认；SemFaith 和 ChatREQ 的 GitHub 地址均使用用户提供的链接。
 

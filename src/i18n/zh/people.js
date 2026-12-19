@@ -2,6 +2,8 @@ export const people = {
   'Honors and Awards': '获奖荣誉',
   'Related news': '相关动态',
   'First Prize · National Finals': '全国总决赛一等奖',
+  'Second Prize · National Finals': '全国总决赛二等奖',
+  'Won Second Prize as a team member in the Algorithm Innovation track (AI + Scenario Innovation) at the national finals of the 8th Global Campus Artificial Intelligence Algorithm Elite Competition (AIC 2026).': '作为团队成员，获第八届全球校园人工智能算法精英大赛（AIC 2026）全国总决赛算法创新赛（AI+场景创新）二等奖。',
   'Third Prize · National Finals': '全国总决赛三等奖',
   'Team member for “Yan Chu Bi Xing” (言出必行), an embodied intelligence system for task execution at flexible pick-and-place workstations in electronics manufacturing. The project received First Prize in Mobile and Network Application Development at the 2026 national finals of the 14th China College Student Digital Media Technology Works and Creativity Competition.': '作为《言出必行——面向电子信息制造柔性取放工位的具身智能任务执行系统》团队成员，获2026年第十四届全国大学生数字媒体科技作品及创意竞赛全国总决赛“移动与网络应用开发”类别一等奖。',
   'Team member for “Shi Ying Da Tang” (诗映大唐). The project received Third Prize in Digital Art and Visualization Design at the 2026 national finals of the 14th China College Student Digital Media Technology Works and Creativity Competition.': '作为《诗映大唐》团队成员，获2026年第十四届全国大学生数字媒体科技作品及创意竞赛全国总决赛“数字艺术与可视化设计”类别三等奖。',

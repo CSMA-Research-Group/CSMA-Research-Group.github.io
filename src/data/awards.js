@@ -1,6 +1,29 @@
 // Certificate-backed team awards. memberIds link only to confirmed website profiles.
 export const awards = [
   {
+    id: 'aic-2026-ai-scenario-innovation',
+    date: '2026-12',
+    title: 'Second Prize · National Finals',
+    description: 'Won Second Prize as a team member in the Algorithm Innovation track (AI + Scenario Innovation) at the national finals of the 8th Global Campus Artificial Intelligence Algorithm Elite Competition (AIC 2026).',
+    memberIds: ['changqing-wu', 'yihang-wang'],
+    newsId: 'aic-2026-national-award',
+    category: 'AI + Scenario Innovation',
+    track: 'Algorithm Innovation',
+    teamMembers: [
+      { name: 'Changqing Wu', nativeName: '吴昌庆', memberId: 'changqing-wu' },
+      { name: 'Yihang Wang', nativeName: '王翊航', memberId: 'yihang-wang' },
+      { name: 'Yuen Tang', nativeName: '汤于恩' },
+    ],
+    supervisors: [{ name: 'Jiangping Huang', nativeName: '黄江平', memberId: 'jiangping-huang' }],
+    certificate: {
+      src: '/news/aic-2026/second-prize-certificate-excerpt.png',
+      width: 1440,
+      height: 1040,
+      alt: 'AIC 2026 National Finals certificate showing Second Prize in AI + Scenario Innovation',
+      caption: 'Certificate excerpt · Second Prize, National Finals',
+    },
+  },
+  {
     id: 'cmit-2026-yan-chu-bi-xing',
     date: '2026-12',
     title: 'First Prize · National Finals',
