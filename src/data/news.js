@@ -4,13 +4,32 @@ const items = [
     "date": "2026-12",
     "order": 1,
     "title": "Changqing Wu, Yihang Wang, and Yuen Tang win Second\u00a0Prize at the AIC\u00a02026 National Finals",
-    "summary": "The team, supervised by Jiangping Huang, earned the award in the Algorithm Innovation track (AI + Scenario Innovation).",
-    "description": "Under the supervision of Jiangping Huang, the team won Second Prize in the Algorithm Innovation track (AI + Scenario Innovation) at the national finals of the 8th Global Campus Artificial Intelligence Algorithm Elite Competition.",
+    "summary": "After winning First Prize in Chongqing, the team took its improved robotic pick-and-place system to the national finals in Nanjing.",
+    "description": "More than 30,000 teams entered the 8th Global Campus Artificial Intelligence Algorithm Elite Competition. Under Jiangping Huang’s guidance, Changqing Wu, Yihang Wang, and Yuen Tang won First Prize in the Chongqing regional finals, advanced through the national qualifying round and won Second Prize in AI + Scenario Innovation in Nanjing.",
     "tag": "Awards",
     "venue": "AIC 2026 · National Finals",
     "article": {
       "awardIds": ["aic-2026-ai-scenario-innovation"],
-      "closing": "Congratulations to Changqing Wu, Yihang Wang, Yuen Tang, and their supervisor!"
+      "closing": "We’ll keep refining the system and aim for better results. Join us to build, test and compete together!",
+      "joinPath": "/people#join-us",
+      "sources": [
+        {
+          "label": "AIC finals report",
+          "url": "https://www.aicomp.cn/news/6317.html"
+        },
+        {
+          "label": "Chongqing results",
+          "url": "https://www.aicomp.cn/notice/notice-2/5912.html"
+        },
+        {
+          "label": "National qualifiers",
+          "url": "https://www.aicomp.cn/notice/notice-4/6098.html"
+        },
+        {
+          "label": "National award announcement",
+          "url": "https://www.aicomp.cn/notice/notice-4/6350.html"
+        }
+      ]
     }
   },
   {

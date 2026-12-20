@@ -7,6 +7,7 @@ export const awards = [
     description: 'Won Second Prize as a team member in the Algorithm Innovation track (AI + Scenario Innovation) at the national finals of the 8th Global Campus Artificial Intelligence Algorithm Elite Competition (AIC 2026).',
     memberIds: ['changqing-wu', 'yihang-wang'],
     newsId: 'aic-2026-national-award',
+    projectIntroduction: '“Move the red part on the right to the inspection area.” To help electronics manufacturers adapt to changes on the production line, the team refined its robotic pick-and-place system. The robot follows natural language instructions, asks for clarification if several parts match and checks that the part reaches its destination.',
     category: 'AI + Scenario Innovation',
     track: 'Algorithm Innovation',
     teamMembers: [

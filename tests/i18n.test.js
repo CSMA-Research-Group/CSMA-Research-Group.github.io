@@ -205,6 +205,22 @@ test('AIC award leads both news feeds and credits only its confirmed team and su
   }
 })
 
+test('AIC story covers the competition, the project and an invitation in both languages', () => {
+  for (const language of ['en', 'zh']) {
+    const article = rendered.get(localizedPath('/news/aic-2026-national-award', language))
+    const copy = article.texts.join(' ')
+    const phrases = language === 'zh'
+      ? ['3万余支队伍', '重庆赛区一等奖', '全国预选赛', '柔性取放', '歧义', '是否到位', '继续打磨作品', '加入我们']
+      : ['30,000 teams', 'First Prize in the Chongqing', 'national qualifying round', 'pick-and-place', 'clarification', 'destination', 'refining the system', 'Join Us']
+    for (const phrase of phrases) assert.ok(copy.includes(phrase), phrase)
+    assert.doesNotMatch(copy, /全国(?:总决赛)?一等奖|national first prize|First Prize at the National Finals/i)
+    assert.ok(article.links.some(link => link.href === localizedPath('/people#join-us', language)))
+    const sources = article.links.filter(link => link.href?.startsWith('https://www.aicomp.cn/'))
+    assert.equal(new Set(sources.map(link => link.href)).size, 4)
+    assert.ok(!rendered.get(localizedPath('/news/cmit-2026-national-awards', language)).texts.includes(phrases[0]))
+  }
+})
+
 test('language preference works when storage is unavailable and translations keep numeric values', () => {
   const data = new Map()
   const storage = { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) }

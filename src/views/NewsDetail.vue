@@ -46,7 +46,16 @@
           </figcaption>
         </figure>
       </section>
-      <div class="news-article-closing details-copy"><p>{{ t(item.article.closing) }}</p></div>
+      <div class="news-article-closing details-copy">
+        <p>{{ t(item.article.closing) }}</p>
+        <RouterLink v-if="item.article.joinPath" class="text-link" :to="item.article.joinPath">{{ t('Join Us') }} <span aria-hidden="true">→</span></RouterLink>
+      </div>
+      <aside v-if="item.article.sources?.length" class="news-sources" :aria-label="t('Competition notices')">
+        <span>{{ t('Competition notices') }}</span>
+        <a v-for="source in item.article.sources" :key="source.url" :href="source.url" target="_blank" rel="noopener noreferrer">
+          {{ t(source.label) }} <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
       <nav class="archive-nav archive-nav--back" :aria-label="t('News navigation')">
         <RouterLink class="text-link" to="/news">{{ t('← Back to News') }}</RouterLink>
         <RouterLink class="text-link" to="/people">{{ t('All members') }}</RouterLink>
@@ -88,6 +97,9 @@ const imageSrc = src => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`
 .award-certificate { min-width: 0; margin: 0; }
 .award-certificate > img { display: block; width: 100%; height: auto; border: 1px solid #d9dfe6; border-radius: 5px; }
 .award-certificate figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; color: #647486; font-size: 12px; line-height: 1.7; }
+.news-article-closing .text-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
+.news-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--color-line); font-size: 14px; line-height: 1.7; color: var(--color-muted); }
+.news-sources a { color: var(--color-blue); text-underline-offset: 4px; }
 .news-article-closing { max-width: 880px; border-left: 3px solid #b89b62; padding: 4px 0 4px 22px; }
 .news-article-closing p { margin: 0; }
 .news-article-body .archive-nav { display: flex; flex-wrap: wrap; gap: 16px 30px; margin-top: 30px; }
@@ -100,6 +112,7 @@ const imageSrc = src => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`
 }
 @media (max-width: 560px) {
   .award-copy h2 { font-size: 24px; }
+  .news-sources > span { flex-basis: 100%; }
   .award-facts > div { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
   .award-certificate figcaption { align-items: flex-start; flex-direction: column; }
   .award-report { margin-bottom: 32px; padding-bottom: 32px; }
